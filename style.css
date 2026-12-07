@@ -306,6 +306,12 @@ p {
   z-index: 0;
 }
 
+.hero-photo picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .hero-bg {
   width: 100%;
   height: 100%;
@@ -903,6 +909,47 @@ p {
 }
 
 /* ---------- Audience Split (Privati vs Professionisti) ---------- */
+.audience-tabs {
+  display: none;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  margin-bottom: 1rem;
+  background: var(--white);
+  border: 1px solid #c5d9ca;
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.audience-tab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--green-900);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.7rem 0.55rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.audience-tab:hover:not(.is-active) {
+  background: var(--green-50);
+}
+
+.audience-tab.is-active {
+  background: var(--green-800);
+  color: var(--white);
+  box-shadow: 0 2px 8px rgba(27, 59, 36, 0.22);
+}
+
+.audience-tab:focus-visible {
+  outline: 2px solid var(--green-700);
+  outline-offset: 2px;
+}
+
 .audience-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -930,53 +977,65 @@ p {
 
 /* ---------- How It Works (3 Passi) ---------- */
 .steps-wrap {
-  margin-top: 2.25rem;
+  margin-top: 2.75rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid rgba(27, 59, 36, 0.15);
 }
 
 .steps-title {
-  font-size: 1.2rem;
-  margin-bottom: 1rem;
+  font-size: clamp(1.3rem, 2.4vw, 1.65rem);
+  margin-bottom: 1.5rem;
   color: var(--green-900);
 }
 
-.steps-grid {
+.steps-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.15rem;
+  gap: 2rem;
 }
 
-.step-card {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 1.25rem;
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  align-items: flex-start;
-  gap: 0.9rem;
+.step-item {
+  position: relative;
+}
+
+.step-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 18px;
+  left: 46px;
+  right: -1.5rem;
+  height: 2px;
+  background: rgba(46, 100, 60, 0.28);
 }
 
 .step-num {
+  position: relative;
+  z-index: 1;
   flex-shrink: 0;
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   border-radius: 999px;
   background: var(--green-800);
   color: var(--white);
   font-weight: 800;
-  font-size: 0.95rem;
+  font-size: 0.98rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  margin-bottom: 0.85rem;
+  box-shadow: 0 0 0 4px var(--green-150);
 }
 
-.step-card h4 {
-  font-size: 1rem;
-  margin-bottom: 0.3rem;
+.step-body h4 {
+  font-size: 1.05rem;
+  margin-bottom: 0.35rem;
 }
 
-.step-card p {
-  font-size: 0.92rem;
+.step-body p {
+  font-size: 0.93rem;
   margin-bottom: 0;
 }
 
@@ -1105,9 +1164,54 @@ p {
 @media (max-width: 860px) {
   .two-col,
   .audience-grid,
-  .steps-grid,
+  .steps-list,
   .footer-grid {
     grid-template-columns: 1fr;
+  }
+
+  .has-tabs .audience-tabs {
+    display: grid;
+  }
+
+  .has-tabs .audience-card {
+    display: none;
+  }
+
+  .has-tabs .audience-card.is-active {
+    display: flex;
+  }
+
+  .steps-wrap {
+    margin-top: 2rem;
+    padding-top: 1.75rem;
+  }
+
+  .steps-list {
+    gap: 0;
+  }
+
+  .step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-bottom: 1.35rem;
+  }
+
+  .step-item:last-child {
+    padding-bottom: 0;
+  }
+
+  .step-item:not(:last-child)::after {
+    top: 42px;
+    bottom: 4px;
+    left: 18px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  .step-num {
+    margin-bottom: 0;
   }
 
   .trust-grid,
